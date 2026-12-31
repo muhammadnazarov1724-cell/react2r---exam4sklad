@@ -13,12 +13,12 @@ type Props = {
 export function DashboardOrders({ orders }: Props) {
   return (
     <section className="rounded-card bg-white p-6">
-      <div className="mb-6 flex items-center justify-between gap-4">
-        <h2 className="text-xl font-bold lg:text-2xl">Ждут вашего ответа</h2>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-4">
+        <h2 className="text-xl font-bold">Новые заказы</h2>
 
         <Link
           href="/orders"
-          className="flex items-center gap-2 font-semibold text-primary"
+          className="flex items-center gap-2 text-sm font-semibold text-primary"
         >
           Все заказы
           <ArrowRight size={20} />
@@ -32,7 +32,7 @@ export function DashboardOrders({ orders }: Props) {
           {orders.map((order) => (
             <div
               key={order.id}
-              className="flex flex-wrap items-center justify-between gap-4 py-5"
+              className="flex flex-wrap items-center justify-between gap-4 py-4"
             >
               <div className="flex items-center gap-4">
                 <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-receipt font-bold text-primary">
@@ -60,7 +60,7 @@ export function DashboardOrders({ orders }: Props) {
 
               <Link
                 href={`/orders/${order.id}`}
-                className="rounded-2xl bg-primary px-6 py-3 font-semibold text-white transition hover:bg-blue-800"
+                className="rounded-xl bg-receipt/70 px-3 py-2 text-sm font-bold text-primary transition hover:bg-receipt"
               >
                 Смотреть
               </Link>

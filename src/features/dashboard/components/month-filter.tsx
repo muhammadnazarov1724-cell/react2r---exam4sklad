@@ -27,7 +27,7 @@ export function MonthFilter({ month }: Props) {
   }
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-white px-5 py-4">
+    <div className="flex items-center gap-3 rounded-2xl border border-receipt bg-white px-4 py-3 shadow-sm focus-within:ring-2 focus-within:ring-primary">
       <CalendarDays
         size={22}
         className="text-primary"

@@ -1,31 +1,33 @@
 import { LoginForm } from "@/features/auth/components/login-form";
+import { Brand } from "@/shared/ui/brand";
+import { CargoScene } from "@/shared/ui/cargo-scene";
+import { Ribbon } from "@/shared/ui/ribbon";
+import { LockKeyhole } from "lucide-react";
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-background px-5">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <h1 className="font-display text-3xl font-bold">
-            Склад
-            <span className="text-primary">
-              {" "}Контроль
-            </span>
+    <main className="signin">
+      <div className="signin-cover">
+        <Brand />
+        <Ribbon />
+        <CargoScene />
+        <div>
+          <p className="eyebrow">Управление запасами</p>
+          <h1>
+            Весь склад
+            <br />
+            под контролем<span>.</span>
           </h1>
-
-          <p className="mt-3 text-muted">
-            Управление складом и продажами
+          <p className="max-w-sm text-white/80">
+            Товары, поставки и продажи в одном рабочем пространстве.
           </p>
         </div>
-
-        <div className="rounded-card bg-white p-6 shadow-sm sm:p-9">
-          <h2 className="mb-2 text-2xl font-bold">
-            Вход в систему
-          </h2>
-
-          <p className="mb-7 text-muted">
-            Введите логин и пароль
-          </p>
-
+      </div>
+      <div className="signin-panel">
+        <div className="w-full max-w-sm">
+          <LockKeyhole className="mb-6 text-primary" size={30} />
+          <h2 className="section-title">Вход в систему</h2>
+          <p className="mb-8 mt-2 text-muted">Введите логин и пароль</p>
           <LoginForm />
         </div>
       </div>

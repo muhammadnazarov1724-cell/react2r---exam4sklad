@@ -9,9 +9,10 @@ import { redirect } from "next/navigation";
 import { api } from "@/shared/api/api";
 import { requireRole } from "@/features/auth";
 
-import { getProducts } from "./queries";
+import { getProductMovements, getProducts } from "./queries";
 
 import {
+    MovementsListResponse,
   productInputSchema,
   productSchema,
   type Product,
@@ -231,6 +232,46 @@ export async function loadMoreProducts(
 
   try {
     const data = await getProducts(search, cursor);
+
+    return {
+      success: true,
+      data,
+    };
+  } catch (error) {
+    return handleProductError(error);
+  }
+}
+
+// Load more movements
+
+type LoadMovementsResult =
+  | {
+      success: true;
+      data: MovementsListResponse;
+    }
+  | ProductError;
+
+export async function loadMoreMovements(
+  productId: string,
+  cursor: string
+): Promise<LoadMovementsResult> {
+  await requireRole("ADMIN");
+
+  if (
+    !z.uuid().safeParse(productId).success ||
+    !z.uuid().safeParse(cursor).success
+  ) {
+    return {
+      success: false,
+      message: "Неверные параметры запроса",
+    };
+  }
+
+  try {
+    const data = await getProductMovements(
+      productId,
+      cursor
+    );
 
     return {
       success: true,

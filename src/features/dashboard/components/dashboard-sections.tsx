@@ -51,14 +51,9 @@ const sections = [
 
 export function DashboardSections() {
   return (
-    <section>
-      <h2 className="text-2xl font-bold">Другие разделы</h2>
-
-      <p className="mt-2 text-muted">
-        Здесь всё, что нужно реже. Нажмите, чтобы открыть.
-      </p>
-
-      <div className="mt-5 grid gap-4 md:grid-cols-2">
+    <section className="rounded-card bg-white p-6">
+      <h2 className="mb-4 text-xl font-bold">Разделы</h2>
+      <div className="grid gap-1">
         {sections.map((section) => {
           const Icon = section.icon;
 
@@ -66,17 +61,17 @@ export function DashboardSections() {
             <Link
               key={section.href}
               href={section.href}
-              className="group flex items-center justify-between gap-4 rounded-card bg-white p-5 transition hover:shadow-md"
+              className="group flex items-center justify-between gap-4 rounded-xl px-2 py-2 transition hover:bg-background"
             >
               <div className="flex items-center gap-4">
-                <div className="flex size-13 shrink-0 items-center justify-center rounded-2xl bg-background text-primary">
-                  <Icon size={25} />
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-background text-primary">
+                  <Icon size={20} />
                 </div>
 
                 <div>
                   <h3 className="font-bold">{section.title}</h3>
 
-                  <p className="mt-1 text-sm text-muted">
+                  <p className="mt-1 text-xs text-muted">
                     {section.description}
                   </p>
                 </div>

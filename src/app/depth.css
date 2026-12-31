@@ -1,0 +1,404 @@
+/* The scene is scaled as a single unit. Coordinates are relative to the pallet centre. */
+.cargo-scene {
+  width: 100%;
+  aspect-ratio: 1.35;
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+}
+.cargo-scene::before {
+  content: "";
+  position: absolute;
+  inset: 68% 10% 3%;
+  background: radial-gradient(closest-side, #11094dc9, transparent);
+  filter: blur(6px);
+}
+.cargo-model,
+.crate {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.cargo-model {
+  top: 47%;
+  left: 50%;
+  font-size: 7.35cqw;
+  transform: perspective(40em) rotateX(calc(-24deg + var(--lift, 0deg)))
+    rotateY(calc(-33deg + var(--turn, 0deg)));
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.crate {
+  width: var(--w);
+  height: var(--h);
+  left: calc(var(--w) / -2);
+  top: calc(var(--h) / -2);
+  transform: translate3d(var(--x), var(--y), 0);
+}
+.crate > :where(div) {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 0.055em;
+  outline: 0.65px solid var(--front);
+  box-shadow:
+    inset 0.04em 0.045em 0.08em #ffffff80,
+    inset -0.04em -0.06em 0.1em #18104733;
+}
+.crate-front {
+  background: linear-gradient(155deg, var(--front), var(--edge));
+  transform: translateZ(calc(var(--d) / 2));
+}
+.crate-side {
+  width: var(--d);
+  left: calc((var(--w) - var(--d)) / 2);
+  background: linear-gradient(135deg, var(--edge), var(--shade));
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+.crate-lid {
+  height: var(--d);
+  top: calc((var(--h) - var(--d)) / 2);
+  background: linear-gradient(120deg, var(--light), var(--front));
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+}
+.crate-base {
+  --w: 8.7em;
+  --h: 0.54em;
+  --d: 6.8em;
+  --x: 0em;
+  --y: 2.9em;
+  --light: #f1edff;
+  --front: #c3bafa;
+  --edge: #8779e8;
+  --shade: #5743b8;
+}
+.crate-base .crate-front::after {
+  content: "";
+  position: absolute;
+  inset: 24% 11% 0;
+  background: linear-gradient(
+    90deg,
+    #362972 43%,
+    transparent 43% 57%,
+    #362972 57%
+  );
+}
+.crate-ice {
+  --w: 4.2em;
+  --h: 2em;
+  --d: 5.7em;
+  --x: -1.8em;
+  --y: 1.63em;
+  --light: #ddd7ff;
+  --front: #fcfaff;
+  --edge: #c1b8f1;
+  --shade: #9283da;
+  --tape: #9173ed;
+}
+.crate-violet {
+  --w: 4.16em;
+  --h: 3.5em;
+  --d: 5.62em;
+  --x: -1.8em;
+  --y: -1.12em;
+  --light: #d2bbff;
+  --front: #a385ff;
+  --edge: #7650ee;
+  --shade: #3a20aa;
+  --tape: #e7dfff;
+}
+.crate-lime {
+  --w: 3.3em;
+  --h: 3.35em;
+  --d: 5.65em;
+  --x: 2.04em;
+  --y: 0.955em;
+  --light: #eeffc5;
+  --front: #cdff95;
+  --edge: #92e965;
+  --shade: #3baf80;
+  --tape: #efffd8;
+}
+.crate:not(.crate-base) :is(.crate-front, .crate-lid)::before {
+  content: "";
+  position: absolute;
+  width: 22%;
+  inset: 0 auto 0 39%;
+  background:
+    linear-gradient(
+      90deg,
+      #fff6,
+      transparent 8% 48%,
+      #48349244 50%,
+      transparent 52%
+    ),
+    var(--tape);
+}
+.crate:not(.crate-base) .crate-front::before {
+  height: 31%;
+  clip-path: polygon(0 0, 100% 0, 100% 98%, 51% 78%, 0 98%);
+}
+.crate-front svg {
+  position: absolute;
+  width: 1.2em;
+  height: 1.2em;
+  bottom: 0.36em;
+  left: 0.36em;
+  color: white;
+}
+.crate-side span {
+  position: absolute;
+  display: flex;
+  bottom: 0.42em;
+  right: 0.4em;
+  color: #180e5499;
+}
+.crate-side svg {
+  height: 0.72em;
+  width: 0.56em;
+  stroke-width: 3;
+}
+.crate:not(.crate-base) .crate-side::before,
+.crate-ice .crate-front::after,
+.crate-lime .crate-front::after {
+  content: "";
+  position: absolute;
+  bottom: 0.35em;
+  left: 0.35em;
+  width: 1.15em;
+  height: 0.68em;
+  background: repeating-linear-gradient(
+    90deg,
+    #221c49 0 0.045em,
+    white 0.045em 0.11em,
+    #221c49 0.11em 0.21em,
+    white 0.21em 0.27em
+  );
+  border: 0.09em solid white;
+  border-bottom-width: 0.18em;
+  border-radius: 0.06em;
+}
+.crate-lime .crate-lid,
+.crate-violet .crate-lid {
+  box-shadow:
+    inset 0 0.06em 0.12em #ffffffaa,
+    inset 0.1em 0 0.15em #ffffff33;
+}
+.balance-panel:has(.cargo-scene) {
+  padding-right: min(39%, 265px);
+}
+.balance-panel .cargo-scene {
+  position: absolute;
+  right: 2%;
+  width: min(37%, 226px);
+  align-self: end;
+}
+.signin-cover .cargo-scene {
+  width: min(92%, 470px, 42vh);
+  align-self: center;
+  margin: 1rem 0 2.5rem;
+}
+.signin-cover:has(.cargo-scene) {
+  padding-top: max(110px, 10vh);
+}
+.signin-cover .brand {
+  top: 5%;
+}
+@media (width<768px) {
+  .signin-cover .cargo-scene {
+    position: absolute;
+    width: min(31%, 145px);
+    right: 1%;
+    bottom: 5%;
+    margin: 0;
+  }
+  .signin-cover h1 {
+    font-size: clamp(22px, 7vw, 32px);
+  }
+  .signin-cover:has(.cargo-scene) {
+    padding: 22px 18px;
+  }
+  .balance-panel:has(.cargo-scene) {
+    padding-right: 18px;
+  }
+  .balance-panel .cargo-scene {
+    width: min(34%, 148px);
+    top: 8px;
+    right: 0;
+  }
+  .balance-panel:has(.cargo-scene) :is(h2, p) {
+    max-width: 68%;
+  }
+  .balance-panel:has(.cargo-scene) h2 {
+    font-size: clamp(24px, 7.4vw, 36px);
+  }
+}
+@keyframes place-parcel {
+  from {
+    translate: 0 -2em 0;
+  }
+  78% {
+    translate: 0 0 0;
+  }
+  90% {
+    translate: 0 -0.1em 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crate-lime {
+    animation: place-parcel 0.6s ease-in backwards;
+  }
+  .crate-violet {
+    animation: place-parcel 0.68s 0.08s ease-in backwards;
+  }
+}
+
+/* Tactile surfaces and movement */
+.quick-link span:first-child {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f7f5ff, #e7e1ff);
+  box-shadow:
+    inset 0 1px 1px #ffffffae,
+    0 2px 4px #2116510c;
+}
+.quick-link .bg-success:first-child {
+  background: linear-gradient(140deg, #ebfff3, #ccf4e5);
+}
+.quick-link .bg-order:first-child {
+  background: linear-gradient(145deg, #fff4ea, #ffdec9);
+}
+.quick-link .bg-warning:first-child {
+  background: linear-gradient(145deg, #fff9e4, #ffebba);
+}
+.quick-link img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #30246126);
+}
+.stock-panel {
+  padding-right: 34%;
+}
+.stock-panel::before {
+  content: "";
+  position: absolute;
+  right: 5%;
+  top: 10%;
+  width: 28%;
+  height: 80%;
+  background: url(/warehouse/parcel.webp) center/contain no-repeat;
+  filter: drop-shadow(0 6px 8px #23124833);
+}
+.stock-shop::before {
+  background-image: url(/warehouse/van.webp);
+}
+.stock-panel::after {
+  display: none;
+}
+.status-banner {
+  isolation: isolate;
+}
+.status-banner .ribbon {
+  z-index: -1;
+}
+.status-banner::after {
+  content: "";
+  position: absolute;
+  right: 3%;
+  bottom: 10%;
+  width: 24%;
+  height: 60%;
+  background: url(/warehouse/undo.webp) center/contain no-repeat;
+}
+.workspace-nav .nav-add {
+  box-shadow:
+    inset 0 2px 1px #ffffff99,
+    inset 0 -3px 0 #46863252,
+    0 5px 18px #acff8014;
+}
+.ledger-row .monogram {
+  box-shadow:
+    inset 0 -2px 3px #35366912,
+    inset 0 2px 0 #ffffff90;
+}
+.dashboard-stats > .bg-white {
+  background: linear-gradient(115deg, #fff 60%, #f8f7ff);
+}
+.debt-panel svg {
+  box-shadow:
+    0 4px 12px #216a3614,
+    inset 0 1px 1px white;
+  transform: rotate(7deg);
+}
+.brand svg {
+  filter: drop-shadow(0 2px 5px #a7fc6d44);
+}
+@keyframes confirm-step {
+  from {
+    transform: scale(0.78);
+    opacity: 0.5;
+  }
+  65% {
+    transform: scale(1.08);
+  }
+}
+@keyframes drive {
+  40% {
+    transform: translateX(5px) rotate(-4deg);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+@keyframes check-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotate(-15deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .received-panel img {
+    animation: check-in 0.45s ease-out backwards;
+  }
+  .workflow-steps [aria-current],
+  .quick-link .badge {
+    animation: confirm-step 0.36s ease-out backwards;
+  }
+  .workflow-steps .h-1 {
+    transition: background-color 0.3s;
+  }
+  .workspace-nav svg,
+  .ledger-row .monogram,
+  .stock-panel::before,
+  .debt-panel svg,
+  .income-bar {
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.75, 0.3, 1.4),
+      box-shadow 0.2s;
+  }
+  .quick-link:is(:hover, :focus-visible) .bg-success img {
+    animation: drive 0.55s ease-out;
+  }
+  .workspace-nav .nav-add:is(:hover, :focus-visible) svg {
+    transform: rotate(90deg);
+  }
+  .workspace-nav a:not(.nav-add):hover svg {
+    transform: translateY(-2px);
+  }
+  .ledger-row:hover .monogram {
+    transform: perspective(110px) rotateY(16deg) rotateX(8deg);
+  }
+  .stock-panel:hover::before {
+    transform: translateY(-3px) rotate(-5deg);
+  }
+  .debt-panel:hover svg {
+    transform: rotate(-6deg) scale(1.05);
+  }
+  .income-bar:hover {
+    box-shadow: inset 0 0 0 1px #706de1;
+    transform: scaleX(1.13);
+  }
+}

@@ -44,14 +44,11 @@ async function DashboardContent({ searchParams }: Props) {
   });
 
   return (
-    <div className="mx-auto max-w-270 space-y-7">
-      <div className="flex flex-wrap items-center justify-between gap-5">
+    <div className="overview space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="mb-2 capitalize text-muted">{today}</p>
-
-          <h1 className="font-display text-2xl font-bold lg:text-4xl">
-            Что делаем сегодня?
-          </h1>
+          <p className="eyebrow first-letter:uppercase">{today}</p>
+          <h1 className="section-title">Обзор склада</h1>
         </div>
 
         <MonthFilter month={dashboard.month} />
@@ -64,15 +61,13 @@ async function DashboardContent({ searchParams }: Props) {
         returnsCount={dashboard.pendingReturnsCount}
       />
 
-      <DashboardOrders orders={orders} />
-
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="analytics-grid">
         <IncomeChart data={dashboard.incomeByDay} />
 
+        <DashboardOrders orders={orders} />
         <TopProducts products={dashboard.topProducts} />
+        <DashboardSections />
       </div>
-
-      <DashboardSections />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
-import "@fontsource-variable/unbounded";
+
 import "./globals.css";
 
 export const metadata: Metadata = {

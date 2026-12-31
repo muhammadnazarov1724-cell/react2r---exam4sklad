@@ -13,7 +13,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="flex cursor-pointer items-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 font-semibold transition hover:bg-red-50 hover:text-error disabled:opacity-50"
+      className="flex cursor-pointer items-center gap-2 rounded-xl border border-white/30 px-3 py-2 text-sm font-bold transition hover:bg-white/15 sm:text-base disabled:opacity-50"
     >
       <LogOut size={20} />
 

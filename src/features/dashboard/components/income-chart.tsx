@@ -15,7 +15,7 @@ export function IncomeChart({ data }: Props) {
   const hasIncome = data.some((day) => day.shops > 0 || day.wholesale > 0);
 
   return (
-    <section className="min-w-0 rounded-card bg-white p-6">
+    <section className="chart-panel min-w-0 rounded-card bg-white p-6">
       <h2 className="text-xl font-bold">Доходы по дням</h2>
 
       <div className="mt-4 flex flex-wrap gap-5 text-sm text-muted">
@@ -36,8 +36,8 @@ export function IncomeChart({ data }: Props) {
         </p>
       ) : (
         <div className="mt-8 overflow-x-auto">
-          <div className="flex min-w-130 gap-2">
-            {data.map((day) => {
+          <div className="flex min-w-80 gap-1">
+            {data.map((day, index) => {
               const shopsHeight = (day.shops / maxIncome) * 100;
 
               const wholesaleHeight = (day.wholesale / maxIncome) * 100;
@@ -45,10 +45,11 @@ export function IncomeChart({ data }: Props) {
               return (
                 <div
                   key={day.date}
-                  className="flex min-w-3 flex-1 flex-col items-center"
+                  className="flex min-w-2 flex-1 flex-col items-center"
                 >
                   <div
-                    className="flex h-48 w-full flex-col justify-end overflow-hidden rounded-t-md bg-slate-50"
+                    style={{ animationDelay: `${index * 14}ms` }}
+                    className="income-bar flex h-56 w-full flex-col justify-end overflow-hidden rounded-t-md bg-slate-50"
                     title={`${day.date} — Магазины: ${formatMoney(day.shops)}, Оптовики: ${formatMoney(day.wholesale)}`}
                   >
                     <div
@@ -71,7 +72,7 @@ export function IncomeChart({ data }: Props) {
                     </span>
                   </div>
 
-                  <span className="mt-2 text-xs text-muted">
+                  <span className="mt-2 text-[10px] text-muted">
                     {day.date.slice(8, 10)}
                   </span>
                 </div>

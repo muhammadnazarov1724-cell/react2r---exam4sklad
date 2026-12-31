@@ -77,25 +77,30 @@ export function LoginForm() {
         )}
       </div>
 
-      <div className="relative">
-        <input
-          id="password"
-          type={showPassword ? "text" : "password"}
-          placeholder="Введите пароль"
-          autoComplete="current-password"
-          className={`${inputStyle} pr-12`}
-          aria-invalid={!!errors.password}
-          {...register("password")}
-        />
+      <div>
+        <label className="font-semibold" htmlFor="password">
+          Пароль
+        </label>
+        <div className="relative">
+          <input
+            id="password"
+            type={showPassword ? "text" : "password"}
+            placeholder="Введите пароль"
+            autoComplete="current-password"
+            className={`${inputStyle} pr-12`}
+            aria-invalid={!!errors.password}
+            {...register("password")}
+          />
 
-        <button
-          type="button"
-          onClick={() => setShowPassword(!showPassword)}
-          aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
-          className="absolute right-4 top-1/2 mt-1 -translate-y-1/2 cursor-pointer text-muted hover:text-primary"
-        >
-          {showPassword ? <EyeOff size={22} /> : <Eye size={22} />}
-        </button>
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
+            className="absolute right-4 top-1/2 mt-1 -translate-y-1/2 cursor-pointer text-muted hover:text-primary"
+          >
+            {showPassword ? <EyeOff size={22} /> : <Eye size={22} />}
+          </button>
+        </div>
       </div>
 
       {errors.root && (
