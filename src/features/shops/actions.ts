@@ -14,6 +14,8 @@ import {
   shopInputSchema,
   type Shop,
   type ShopInput,
+  cashierFormSchema,
+  CashierInput,
 } from "./schema";
 
 type ShopError = {
@@ -40,8 +42,10 @@ const apiErrorSchema = z.object({
 
 // Handle errors
 
-function handleShopError(error: unknown): ShopError {
-  if (axios.isAxiosError(error)) {
+function handleShopError(
+  error: unknown,
+  notFoundMessage = "Магазин не найден",
+): ShopError {  if (axios.isAxiosError(error)) {
     const status = error.response?.status;
 
     if (status === 401) {
@@ -52,12 +56,12 @@ function handleShopError(error: unknown): ShopError {
       redirect("/forbidden");
     }
 
-    if (status === 404) {
-      return {
-        success: false,
-        message: "Магазин не найден",
-      };
-    }
+if (status === 404) {
+  return {
+    success: false,
+    message: notFoundMessage,
+  };
+}
 
     if (status === 429) {
       return {
@@ -197,4 +201,103 @@ export async function deleteShop(
   } catch (error) {
     return handleShopError(error);
   }
+}
+
+// Cashier result
+
+type CashierResult =
+  | { success: true }
+  | ShopError;
+
+// Create and update cashier
+
+export async function saveCashier(
+  id: string | null,
+  input: CashierInput,
+): Promise<CashierResult> {
+  await requireRole("ADMIN");
+
+  if (id !== null && !z.uuid().safeParse(id).success) {
+    return {
+      success: false,
+      message: "Некорректный ID кассира",
+    };
+  }
+
+  const result = cashierFormSchema(
+    id !== null,
+  ).safeParse(input);
+
+  if (!result.success) {
+    return {
+      success: false,
+      message: result.error.issues[0].message,
+    };
+  }
+
+  const { name, shopId, password } = result.data;
+
+  try {
+    if (id === null) {
+      // POST
+
+      await api.post("/cashiers", result.data);
+    } else {
+      // PATCH
+
+      await api.patch("/cashiers/" + id, {
+        name,
+        shopId,
+
+        ...(password ? { password } : {}),
+      });
+    }
+  } catch (error) {
+    return handleShopError(
+      error,
+      "Кассир или магазин не найден",
+    );
+  }
+
+  revalidatePath("/shops");
+
+  return {
+    success: true,
+  };
+}
+
+// Enable and disable cashier
+
+export async function setCashierActive(
+  id: string,
+  isActive: boolean,
+): Promise<CashierResult> {
+  await requireRole("ADMIN");
+
+  if (
+    !z.uuid().safeParse(id).success ||
+    typeof isActive !== "boolean"
+  ) {
+    return {
+      success: false,
+      message: "Некорректные данные",
+    };
+  }
+
+  try {
+    await api.patch("/cashiers/" + id, {
+      isActive,
+    });
+  } catch (error) {
+    return handleShopError(
+      error,
+      "Кассир не найден",
+    );
+  }
+
+  revalidatePath("/shops");
+
+  return {
+    success: true,
+  };
 }

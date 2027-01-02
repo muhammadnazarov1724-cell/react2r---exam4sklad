@@ -353,7 +353,13 @@
     inset: auto 0 0;
     z-index: 30;
     background: var(--night);
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(56px, 1fr))
+      minmax(112px, 1.6fr)
+      48px
+      repeat(4, minmax(72px, 1fr));
+
+    overflow-x: auto;
     align-items: center;
     gap: 0;
     padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
@@ -366,7 +372,7 @@
     font-size: 11px;
   }
   .workspace-nav .nav-add {
-    grid-column: 3;
+    grid-column: 4;
     grid-row: 1;
     margin: 0 auto;
     width: 44px;

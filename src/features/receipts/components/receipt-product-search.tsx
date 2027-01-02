@@ -15,9 +15,14 @@ import { searchReceiptProducts } from "../actions";
 type Props = {
   selectedIds: string[];
   onSelect: (product: Product) => void;
+  transferMode?: boolean;
 };
 
-export function ReceiptProductSearch({ selectedIds, onSelect }: Props) {
+export function ReceiptProductSearch({
+  selectedIds,
+  onSelect,
+  transferMode = false,
+}: Props) {
   const [search, setSearch] = useState("");
 
   const [products, setProducts] = useState<Product[]>([]);
@@ -190,17 +195,19 @@ export function ReceiptProductSearch({ selectedIds, onSelect }: Props) {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setIsOpen(false);
-              setIsCreateOpen(true);
-            }}
-            className="flex h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-receipt px-5 font-bold text-primary transition hover:brightness-95"
-          >
-            <Plus size={22} />
-            Новый товар
-          </button>
+          {!transferMode && (
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen(false);
+                setIsCreateOpen(true);
+              }}
+              className="flex h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-receipt px-5 font-bold text-primary transition hover:brightness-95"
+            >
+              <Plus size={22} />
+              Новый товар
+            </button>
+          )}
         </div>
 
         {isOpen && (
@@ -212,7 +219,9 @@ export function ReceiptProductSearch({ selectedIds, onSelect }: Props) {
                 <button
                   key={product.id}
                   type="button"
-                  disabled={selected}
+                  disabled={
+                    selected || (transferMode && product.warehouseQty <= 0)
+                  }
                   onClick={() => handleSelect(product)}
                   className="flex w-full cursor-pointer items-center justify-between gap-4 border-b border-slate-100 p-4 text-left transition hover:bg-background disabled:cursor-not-allowed disabled:opacity-50"
                 >

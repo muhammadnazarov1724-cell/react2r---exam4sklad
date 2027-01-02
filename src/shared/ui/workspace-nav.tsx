@@ -6,20 +6,33 @@ import {
   LayoutDashboard,
   Boxes,
   PackageOpen,
-  Layers3,
+  FileText,
   Plus,
   Store,
+  Users as WholesalersIcon,
+  Link2 as OrderLinksIcon,
 } from "lucide-react";
 
 const links = [
   { href: "/", title: "Обзор", icon: LayoutDashboard },
   { href: "/products", title: "Товары", icon: Boxes },
-  { href: "/receipts", title: "Приходы", icon: PackageOpen },
-  { href: "/batches", title: "Партии", icon: Layers3 },
+  {
+    href: "/receipts",
+    title: "Приходы и партии",
+    icon: PackageOpen,
+    routes: ["/receipts", "/batches"],
+  },
   {
     href: "/shops",
     title: "Магазины",
     icon: Store,
+  },
+  { href: "/shipments", title: "Накладные", icon: FileText },
+  { href: "/wholesalers", title: "Оптовики", icon: WholesalersIcon },
+  {
+    href: "/links",
+    title: "Ссылки",
+    icon: OrderLinksIcon,
   },
 ];
 
@@ -27,12 +40,14 @@ export function WorkspaceNav() {
   const path = usePathname();
   return (
     <nav className="workspace-nav" aria-label="Основные разделы">
-      {links.map(({ href, title, icon: Icon }) => (
+      {links.map(({ href, title, icon: Icon, routes = [href] }) => (
         <Link
           key={href}
           href={href}
           aria-current={
-            path === href || path.startsWith(href + "/")
+            routes.some(
+              (route) => path === route || path.startsWith(route + "/"),
+            )
               ? "location"
               : undefined
           }
